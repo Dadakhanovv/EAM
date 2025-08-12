@@ -24,7 +24,9 @@ let companies = extractArray(rawCompanies);
 // 🛠 Kalitlarni normalizatsiya qilish
 companies = companies.map((c) => ({
   nomi: c["Kompaniya nomi"] || "",
-  stir: String(c["STIR"] || "").trim(),
+  stir: String(c["STIR"] || "")
+    .replace(/[^\d]/g, "") // faqat raqamlarni qoldirish
+    .trim(),
 }));
 
 console.log("Companies length:", companies.length);
